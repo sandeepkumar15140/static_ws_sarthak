@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sarthak Enterprise</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>Sarthak Enterprise</h1>
+                <span class="tagline">Your Trusted Partner in Construction Machinery Spare Parts</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html" class="active">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="container">
+            <h3>Contact Us</h3>
+            <p>Have a question or need a quote? Fill out the form below or reach us directly:</p>
+            <ul>
+                <li><strong>Phone:</strong> +91-XXXXXXXXXX</li>
+                <li><strong>Email:</strong> info@sarthakenterprise.com</li>
+                <li><strong>Address:</strong> 123, Industrial Area, City, State, India</li>
+            </ul>
+            <form id="contactForm" style="max-width:500px;margin-top:24px;">
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" required style="width:100%;padding:8px;margin-bottom:12px;"><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required style="width:100%;padding:8px;margin-bottom:12px;"><br>
+                <label for="message">Message:</label><br>
+                <textarea id="message" name="message" rows="4" required style="width:100%;padding:8px;margin-bottom:12px;"></textarea><br>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+            <script>
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Prepare the text content
+                const content = `Name: ${name}\nEmail: ${email}\nMessage: ${message}\n----------------------\n`;
+
+                // Create a blob and trigger download
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'contact_query.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                alert('Thank you for contacting us, ' + name + '! Your query has been saved as a text file.');
+                document.getElementById('contactForm').reset();
+            });
+            </script>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-flex">
+            <p>&copy; 2025 Sarthak Enterprise. All rights reserved.</p>
+            <p>Call us: +91-XXXXXXXXXX | Email: info@sarthakenterprise.com</p>
+        </div>
+    </footer>
+</body>
+</html>
